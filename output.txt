@@ -1,0 +1,17 @@
+# Captured 2026-12-14 on Ubuntu 24.04, Python 3.12 (case venv).
+# Command: python poc.py
+[1/5] preparing PostgreSQL fixture (127.0.0.1:55441/postgres)
+[2/5] seeding the SQLite config database
+[3/5] starting the MCP server over stdio
+tools: list_connections, test_connection, list_databases, list_schemas, list_tables, describe_table, get_ddl, prepare_write, query, sample_table, count_table
+[4/5] calling query readonly=true
+tool response: | lo_export |
+|-----------|
+| 1         |
+
+(显示 1 / 共 1 行, 耗时 2ms)
+[5/5] checking the effect
+users rows: 3 -> 2
+lo_export wrote '/tmp/d3-005-ce8936c9.txt': 'PWNED'
+PASS: readonly=true accepted a WITH-prefixed DELETE and exported the large object
+
